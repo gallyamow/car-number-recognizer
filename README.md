@@ -1,23 +1,35 @@
 ## car-number-recognizer
 
-Basic functional to recognize car numbers from directory of photos or one photo.
+Basic functionality to recognize car numbers from a directory of photos or a single photo.
+
+* Simple method: find contours with Canny and recognize via Tesseract.
+* Advanced method: find contours with YOLO and recognize via Tesseract.
 
 ## Requirements
 
-Required "tesseract" to be installed.
+```sh
+pip install -r requirements.txt
+```
 
 ```sh
-# macos
+# macOS
 brew install tesseract
-# linux
-sudo apt-get install tesseract-ocr
+brew install tesseract-lang
+
+# Linux
+sudo apt-get install tesseract-ocr tesseract-ocr-rus
 ```
 
 ## Usage
 
-Recognize number of one photo:
+Recognize the number from a single photo:
 
 ```sh
-python recognizer.py --file=/home/user/photo.jpg
-python recognizer.py --dir=/home/user/photos
+python recognizer.py --file=/home/user/photo.jpg --show_timeout=1
+```
+
+Recognize numbers from a directory of photos:
+
+```sh
+python recognizer.py --dir=/home/user/photos --show_timeout=1
 ```
